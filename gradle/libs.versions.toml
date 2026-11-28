@@ -18,7 +18,7 @@ ksp = "2.3.14"
 kover = "0.9.11"
 # Bundled with Compose Multiplatform 1.12.x; drives :desktopApp:hotRun and the
 # hotMcpServer endpoint. Runs on a JetBrains Runtime the plugin provisions itself.
-compose-hot-reload = "1.2.0"
+compose-hot-reload = "1.3.0"
 
 # Jetpack
 androidx-activity = "1.13.0"
