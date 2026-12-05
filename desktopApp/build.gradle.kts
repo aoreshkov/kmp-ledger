@@ -15,8 +15,10 @@ dependencies {
     implementation(project(":core:ui"))
     implementation(project(":feature:posting:impl"))
     implementation(project(":feature:settings:impl"))
+    // Since Compose Multiplatform 1.13, ui brings the Skiko natives for every desktop OS
+    // (skiko-awt-runtime-all) and packaging strips the foreign ones, so the deprecated
+    // compose.desktop.currentOs bundle (which also dragged in Material 2) is not needed.
     implementation(libs.compose.ui)
-    implementation(compose.desktop.currentOs)
     implementation(libs.koin.core)
     implementation(libs.koin.annotations)
     implementation(libs.kotlinx.coroutines.swing)

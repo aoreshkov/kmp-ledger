@@ -28,7 +28,11 @@ dependencies {
 
 android {
     namespace = "app.oreshkov.ledger"
-    compileSdk = libs.versions.android.sdk.compile.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.sdk.compile.asProvider().get().toInt()) {
+            minorApiLevel = libs.versions.android.sdk.compile.minor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "app.oreshkov.ledger"

@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -48,8 +49,11 @@ fun main(args: Array<String>) {
                 initialBoundsProvider = WindowBoundsProvider(
                     sizeProvider = WindowSizeProvider.Fixed(DpSize(800.dp, 600.dp)),
                     // The v1 default cascades new windows from the last position, which on a
-                    // multi-monitor setup lands wherever the previous window was.
-                    positionProvider = WindowPositionProvider.CenteredOnScreen,
+                    // multi-monitor setup lands wherever the previous window was. Centred in the
+                    // available bounds (taskbar excluded), as `CenteredOnScreen` did before 1.13.
+                    positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(
+                        alignment = Alignment.Center,
+                    ),
                 ),
             ),
             minSize = DpSize(350.dp, 600.dp),

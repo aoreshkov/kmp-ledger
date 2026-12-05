@@ -14,7 +14,11 @@ kotlin {
     }
 
     extensions.configure<com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget>("android") {
-        compileSdk = libs.findVersion("android-sdk-compile").get().requiredVersion.toInt()
+        compileSdk {
+            version = release(libs.findVersion("android-sdk-compile").get().requiredVersion.toInt()) {
+                minorApiLevel = libs.findVersion("android-sdk-compile-minor").get().requiredVersion.toInt()
+            }
+        }
         minSdk = libs.findVersion("android-sdk-min").get().requiredVersion.toInt()
 
         compilerOptions {
