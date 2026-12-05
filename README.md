@@ -21,7 +21,7 @@
 
 > **Important:** This is a **showcase project — use it as a template and a reference for new projects, not as an app to keep data in.** It ships no database migrations: the database is built with Room's destructive fallback, so a release that bumps the schema version drops and recreates every table on first launch. Treat anything you enter here as disposable.
 
-> **Note:** Kotlin, Compose Multiplatform, Room 3 / AndroidX SQLite, Koin, Coroutines, AndroidX DataStore, Lifecycle, and Material3 Adaptive are all on stable releases. The two exceptions are pinned to the exact coordinates the Compose Multiplatform release declares itself aligned to: the JetBrains Navigation 3 UI artifact (RC, on a stable Jetpack runtime) and the Material3 components, including the Adaptive Navigation Suite (Alpha). Pinned versions are recorded in [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
+> **Note:** Kotlin, Compose Multiplatform, Material3 (including the Adaptive Navigation Suite), Navigation 3, Room 3 / AndroidX SQLite, Koin, Coroutines, AndroidX DataStore and Lifecycle are all on stable releases. The one exception is Material3 Adaptive (Alpha), pinned to the exact coordinates the Compose Multiplatform release declares itself aligned to. Pinned versions are recorded in [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
 
 ---
 
@@ -61,11 +61,11 @@ study in this repo (`.claude/`, `.github/workflows/`) — pre-wired to your proj
 |---|---|---|
 | Kotlin | 2.4.21 | Language and compiler |
 | Kotlin Gradle Plugin | 2.4.21 | Build tooling |
-| Compose Multiplatform | 1.12.2 | Shared UI (Android, iOS, Desktop) |
+| Compose Multiplatform | 1.13.0 | Shared UI (Android, iOS, Desktop) |
 | Room 3 / SQLite | 3.0.3 / 2.7.1 | Local database with KMP support |
 | AndroidX DataStore (Preferences) | 1.3.0 | Multiplatform key-value persistence (theme preference) |
-| Navigation 3 | 1.2.0 (runtime) / 1.2.0-rc01 (ui) | Type-safe declarative navigation |
-| Material3 Adaptive Navigation Suite | 1.12.0-alpha03 | Adaptive top-level nav (bottom bar / rail / drawer) |
+| Navigation 3 | 1.2.0 | Type-safe declarative navigation |
+| Material3 Adaptive Navigation Suite | 1.13.0 | Adaptive top-level nav (bottom bar / rail / drawer) |
 | Koin | 4.2.2 | Dependency injection with annotation processing |
 | Kermit | 2.2.0 | Kotlin Multiplatform logging |
 | Kover | 0.9.11 | Kotlin Multiplatform code coverage |
@@ -73,9 +73,9 @@ study in this repo (`.claude/`, `.github/workflows/`) — pre-wired to your proj
 | Swift Export | Alpha | Direct Kotlin-to-Swift bridge (No Obj-C) |
 | Kotlinx Coroutines | 1.11.0 | Async and Flow-based data streams |
 | Lifecycle / ViewModel | 2.11.0 | State management and lifecycle-aware components |
-| Material3 Adaptive | 1.3.0 | List/detail adaptive layouts |
-| Material3 (Compose) | 1.12.0-alpha03 | Material You components |
-| Android SDK | compile/target 37, min 24 | Android target |
+| Material3 Adaptive | 1.4.0-alpha01 | List/detail adaptive layouts |
+| Material3 (Compose) | 1.13.0 | Material You components |
+| Android SDK | compile 37.1, target 37, min 24 | Android target |
 
 ---
 

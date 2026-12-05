@@ -101,7 +101,7 @@ Three composable Gradle plugins — modules declare one of these instead of conf
 
 ### Versions and pins
 
-All versions live in `gradle/libs.versions.toml`; read them there rather than trusting a copy. The deliberate pins (Material3/Adaptive prereleases aligned to Compose Multiplatform, AGP held at the IntelliJ IDEA ceiling, no Gradle 10 until AGP moves) are explained in `.claude/rules/build-pins.md`, which loads when you touch build files.
+All versions live in `gradle/libs.versions.toml`; read them there rather than trusting a copy. The deliberate pins (Material3, Adaptive and Navigation 3 UI aligned to the Compose Multiplatform release, Adaptive the one prerelease; compileSdk 37.1; AGP held at the IntelliJ IDEA ceiling, no Gradle 10 until AGP moves) are explained in `.claude/rules/build-pins.md`, which loads when you touch build files.
 
 ## Module Conventions
 
