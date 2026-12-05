@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -20,6 +21,7 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.waitUntilExactlyOneExists
 import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.datastore.core.DataStore
@@ -228,7 +230,9 @@ class DesktopUiTest {
             }
         }
 
-        onNodeWithText("Posting has been already deleted.").assertExists()
+        // Not-found is decided by a Room query on Room's own executor, off the test's idling
+        // clock, so idle can be reported while the screen still shows Loading.
+        waitUntilExactlyOneExists(hasText("Posting has been already deleted."), timeoutMillis = 5_000)
 
         onNodeWithText("Go back").performClick()
         onNodeWithText("Posting has been already deleted.").assertDoesNotExist()
