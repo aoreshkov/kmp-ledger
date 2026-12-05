@@ -31,7 +31,6 @@ kotlin {
         }
         jvmMain.dependencies {
             api(libs.junit)
-            implementation(compose.desktop.currentOs)
         }
         iosMain.dependencies {
         }
