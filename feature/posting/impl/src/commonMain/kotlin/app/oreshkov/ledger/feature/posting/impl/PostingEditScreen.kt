@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -87,7 +89,7 @@ fun PostingEditScreen(
         uiState = uiState,
         snackbarHostState = snackbarHostState,
         onNavigateBack = onNavigateBack,
-        onNarrativeChange = viewModel::onNarrativeChange,
+        narrative = viewModel.narrative,
         onSaveClick = viewModel::savePosting,
         onRetry = viewModel::retry,
     )
@@ -116,7 +118,7 @@ internal fun PostingEditContent(
     uiState: PostingEditUiState,
     snackbarHostState: SnackbarHostState,
     onNavigateBack: () -> Unit,
-    onNarrativeChange: (String) -> Unit,
+    narrative: TextFieldState,
     onSaveClick: () -> Unit,
     onRetry: () -> Unit,
 ) {
@@ -142,7 +144,7 @@ internal fun PostingEditContent(
                     if (uiState is PostingEditUiState.Editing) {
                         TextButton(
                             onClick = onSaveClick,
-                            enabled = uiState.isValid && !uiState.isSaving
+                            enabled = uiState.isValid(narrative.text) && !uiState.isSaving
                         ) {
                             Text(stringResource(Res.string.posting_edit_save))
                         }
@@ -197,17 +199,20 @@ internal fun PostingEditContent(
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                // Read as snapshot state, so the error follows the text as it is typed
+                // without the ViewModel re-emitting its UI state on every keystroke.
+                val narrativeError = uiState.showsNarrativeError(narrative.text)
                 OutlinedTextField(
-                    value = uiState.narrative,
-                    onValueChange = onNarrativeChange,
+                    state = narrative,
                     // The save persists the text as it was at tap time, then navigates
                     // away; edits made meanwhile would be silently dropped.
                     readOnly = uiState.isSaving,
-                    label ={ Text(stringResource(Res.string.posting_edit_field_narrative)) },
-                    isError = uiState.narrativeError,
-                    supportingText = if (uiState.narrativeError) {
+                    label = { Text(stringResource(Res.string.posting_edit_field_narrative)) },
+                    isError = narrativeError,
+                    supportingText = if (narrativeError) {
                         { Text(stringResource(Res.string.posting_edit_error_narrative_required)) }
                     } else null,
+                    lineLimits = TextFieldLineLimits.MultiLine(),
                     modifier = Modifier
                         .fillMaxWidth()
                         .moveFocusOnTab()

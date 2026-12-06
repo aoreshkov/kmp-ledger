@@ -1,5 +1,6 @@
 package app.oreshkov.ledger.feature.posting.impl
 
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,9 +17,11 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.waitUntilExactlyOneExists
+import androidx.lifecycle.SavedStateHandle
 import app.oreshkov.ledger.core.domain.GetPostingUseCase
 import app.oreshkov.ledger.core.domain.SavePostingUseCase
 import app.oreshkov.ledger.core.test.FakePostingRepository
@@ -51,8 +54,7 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
     @Test
     fun validationErrors_areShown_whenFieldsAreBlankAndTouched() = runComposeUiTest {
         val uiState = PostingEditUiState.Editing(
-            narrativeTouched = true,
-            narrative = ""
+            narrativeTouched = true
         )
 
         setContent {
@@ -60,7 +62,7 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
                 uiState = uiState,
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState(),
                 onSaveClick = {},
                 onRetry = {}
             )
@@ -74,10 +76,10 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
     fun narrativeError_notShown_whenUntouched() = runComposeUiTest {
         setContent {
             PostingEditContent(
-                uiState = PostingEditUiState.Editing(narrative = ""),
+                uiState = PostingEditUiState.Editing(),
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState(),
                 onSaveClick = {},
                 onRetry = {}
             )
@@ -89,10 +91,10 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
     fun saveButton_isDisabled_whenNarrativeBlank() = runComposeUiTest {
         setContent {
             PostingEditContent(
-                uiState = PostingEditUiState.Editing(narrative = ""),
+                uiState = PostingEditUiState.Editing(),
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState(),
                 onSaveClick = {},
                 onRetry = {}
             )
@@ -104,10 +106,10 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
     fun saveButton_isEnabled_whenNarrativePresent() = runComposeUiTest {
         setContent {
             PostingEditContent(
-                uiState = PostingEditUiState.Editing(narrative = "Groceries"),
+                uiState = PostingEditUiState.Editing(),
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState("Groceries"),
                 onSaveClick = {},
                 onRetry = {}
             )
@@ -119,10 +121,10 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
     fun saveButton_isDisabled_whileSaving() = runComposeUiTest {
         setContent {
             PostingEditContent(
-                uiState = PostingEditUiState.Editing(narrative = "Groceries", isSaving = true),
+                uiState = PostingEditUiState.Editing(isSaving = true),
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState("Groceries"),
                 onSaveClick = {},
                 onRetry = {}
             )
@@ -134,10 +136,10 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
     fun narrativeField_isReadOnly_whileSaving() = runComposeUiTest {
         setContent {
             PostingEditContent(
-                uiState = PostingEditUiState.Editing(narrative = "Groceries", isSaving = true),
+                uiState = PostingEditUiState.Editing(isSaving = true),
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState("Groceries"),
                 onSaveClick = {},
                 onRetry = {}
             )
@@ -149,10 +151,10 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
     fun narrativeField_isEditable_whenNotSaving() = runComposeUiTest {
         setContent {
             PostingEditContent(
-                uiState = PostingEditUiState.Editing(narrative = "Groceries"),
+                uiState = PostingEditUiState.Editing(),
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState("Groceries"),
                 onSaveClick = {},
                 onRetry = {}
             )
@@ -167,7 +169,7 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
                 uiState = PostingEditUiState.Error,
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState(),
                 onSaveClick = {},
                 onRetry = {}
             )
@@ -182,7 +184,7 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
                 uiState = PostingEditUiState.Editing(isEditMode = false),
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState(),
                 onSaveClick = {},
                 onRetry = {}
             )
@@ -193,15 +195,14 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
     @Test
     fun editMode_showsEditTitleAndPopulatesFields() = runComposeUiTest {
         val uiState = PostingEditUiState.Editing(
-            isEditMode = true,
-            narrative = "Groceries"
+            isEditMode = true
         )
         setContent {
             PostingEditContent(
                 uiState = uiState,
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState("Groceries"),
                 onSaveClick = {},
                 onRetry = {}
             )
@@ -211,34 +212,56 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
     }
 
     @Test
-    fun typingInFields_triggersCallbacks() = runComposeUiTest {
-        var newNarrative = ""
+    fun typingInTheField_editsTheState() = runComposeUiTest {
+        val narrative = TextFieldState()
         setContent {
             PostingEditContent(
                 uiState = PostingEditUiState.Editing(),
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = { newNarrative = it },
+                narrative = narrative,
                 onSaveClick = {},
                 onRetry = {}
             )
         }
         onNodeWithText("Narrative").performTextInput("Groceries")
-        assertEquals("Groceries", newNarrative)
+        assertEquals("Groceries", narrative.text.toString())
+    }
+
+    @Test
+    fun clearingTheField_showsTheError_onceTouched() = runComposeUiTest {
+        // The error is read from the text as snapshot state, so it follows typing without a
+        // new UI state from the ViewModel.
+        val narrative = TextFieldState("Groceries")
+        setContent {
+            PostingEditContent(
+                uiState = PostingEditUiState.Editing(narrativeTouched = true),
+                snackbarHostState = SnackbarHostState(),
+                onNavigateBack = {},
+                narrative = narrative,
+                onSaveClick = {},
+                onRetry = {}
+            )
+        }
+        onNodeWithText("Narrative is required").assertDoesNotExist()
+        onNodeWithText("Save").assertIsEnabled()
+
+        onNodeWithText("Groceries").performTextClearance()
+
+        onNodeWithText("Narrative is required").performScrollTo().assertIsDisplayed()
+        onNodeWithText("Save").assertIsNotEnabled()
     }
 
     @Test
     fun clickingSave_triggersOnSaveClick() = runComposeUiTest {
         var saveClicked = false
-        val uiState = PostingEditUiState.Editing(
-            narrative = "Groceries"
-        )
+        val uiState = PostingEditUiState.Editing()
         setContent {
             PostingEditContent(
                 uiState = uiState,
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState("Groceries"),
                 onSaveClick = { saveClicked = true },
                 onRetry = {}
             )
@@ -255,7 +278,7 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
                 uiState = PostingEditUiState.NotFound,
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = { backClicked = true },
-                onNarrativeChange = {},
+                narrative = TextFieldState(),
                 onSaveClick = {},
                 onRetry = {}
             )
@@ -270,7 +293,7 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
         val repo = FakePostingRepository()
         val getPostingUseCase = GetPostingUseCase(repo)
         val savePostingUseCase = SavePostingUseCase(repo)
-        val viewModel = PostingEditViewModel(getPostingUseCase, savePostingUseCase, null)
+        val viewModel = PostingEditViewModel(getPostingUseCase, savePostingUseCase, null, SavedStateHandle())
         
         setContent {
              PostingEditScreen(
@@ -294,7 +317,7 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
         // Leaving and re-entering composition stands in for a rotation or a section
         // switch: the ViewModel (and its UI state) outlives the screen's composition.
         val repo = FakePostingRepository().apply { failNextWrite = true }
-        val viewModel = PostingEditViewModel(GetPostingUseCase(repo), SavePostingUseCase(repo), null)
+        val viewModel = PostingEditViewModel(GetPostingUseCase(repo), SavePostingUseCase(repo), null, SavedStateHandle())
         var showScreen by mutableStateOf(true)
         setContent {
             if (showScreen) PostingEditScreen(onNavigateBack = {}, viewModel = viewModel)
@@ -318,7 +341,7 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
         // The callback here does not pop, so the screen stays composed with isSaved set:
         // that must not keep re-triggering navigation.
         val repo = FakePostingRepository()
-        val viewModel = PostingEditViewModel(GetPostingUseCase(repo), SavePostingUseCase(repo), null)
+        val viewModel = PostingEditViewModel(GetPostingUseCase(repo), SavePostingUseCase(repo), null, SavedStateHandle())
         var navigations = 0
         setContent {
             PostingEditScreen(onNavigateBack = { navigations++ }, viewModel = viewModel)
@@ -339,7 +362,7 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
         val repo = FakePostingRepository()
         val writeGate = CompletableDeferred<Unit>()
         repo.writeGate = writeGate
-        val viewModel = PostingEditViewModel(GetPostingUseCase(repo), SavePostingUseCase(repo), null)
+        val viewModel = PostingEditViewModel(GetPostingUseCase(repo), SavePostingUseCase(repo), null, SavedStateHandle())
         var showScreen by mutableStateOf(true)
         var navigations = 0
         setContent {
@@ -367,7 +390,7 @@ class PostingEditScreenTest : PlatformComposeUiTest() {
                 uiState = PostingEditUiState.Loading,
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState(),
                 onSaveClick = {},
                 onRetry = {}
             )

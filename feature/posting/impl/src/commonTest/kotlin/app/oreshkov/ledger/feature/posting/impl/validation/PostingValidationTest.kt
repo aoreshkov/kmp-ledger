@@ -7,33 +7,30 @@ import kotlin.test.assertTrue
 
 class PostingValidationTest {
 
+    private val editing = PostingEditUiState.Editing()
+
     @Test
     fun editingState_isValid_whenNarrativeIsNotBlank() {
-        val state = PostingEditUiState.Editing(narrative = "Groceries")
-        assertTrue(state.isValid)
+        assertTrue(editing.isValid("Groceries"))
     }
 
     @Test
     fun editingState_isInvalid_whenNarrativeIsBlank() {
-        val state = PostingEditUiState.Editing(narrative = "")
-        assertFalse(state.isValid)
+        assertFalse(editing.isValid(""))
     }
 
     @Test
     fun editingState_isInvalid_whenNarrativeIsOnlyWhitespace() {
-        val state = PostingEditUiState.Editing(narrative = "   ")
-        assertFalse(state.isValid)
+        assertFalse(editing.isValid("   "))
     }
 
     @Test
     fun narrativeError_isShown_onlyWhenTouchedAndBlank() {
-        val untouchedBlank = PostingEditUiState.Editing(narrative = "", narrativeTouched = false)
-        assertFalse(untouchedBlank.narrativeError)
+        val untouched = PostingEditUiState.Editing(narrativeTouched = false)
+        assertFalse(untouched.showsNarrativeError(""))
 
-        val touchedBlank = PostingEditUiState.Editing(narrative = "", narrativeTouched = true)
-        assertTrue(touchedBlank.narrativeError)
-
-        val touchedNotBlank = PostingEditUiState.Editing(narrative = "Groceries", narrativeTouched = true)
-        assertFalse(touchedNotBlank.narrativeError)
+        val touched = PostingEditUiState.Editing(narrativeTouched = true)
+        assertTrue(touched.showsNarrativeError(""))
+        assertFalse(touched.showsNarrativeError("Groceries"))
     }
 }
