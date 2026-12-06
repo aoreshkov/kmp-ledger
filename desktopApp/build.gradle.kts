@@ -62,6 +62,13 @@ compose.desktop {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "ledger"
             packageVersion = providers.gradleProperty("ledger.version.name").get()
+            // The jlinked runtime holds only the plugin's defaults (java.base, java.desktop,
+            // java.logging, jdk.crypto.ec). DataStore's shaded protobuf-lite needs
+            // sun.misc.Unsafe from jdk.unsupported: without it, reading or writing
+            // ledger.preferences_pb throws at runtime in the packaged app only (`run` uses the
+            // full JDK). `suggestRuntimeModules` also lists java.instrument, which only the
+            // coroutines debug agent uses under -javaagent, so it is left out.
+            modules("jdk.unsupported")
 
             linux {
                 iconFile.set(project.file("appIcons/LinuxIcon.png"))

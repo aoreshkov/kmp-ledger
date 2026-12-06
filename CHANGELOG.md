@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI: bumped `actions/dependency-review-action` to v5.0.1.
 
 ### Fixed
+- The packaged desktop app (MSI, DMG, DEB) no longer fails to read or save the theme setting. Its trimmed Java runtime lacked the `jdk.unsupported` module, which DataStore's protobuf needs, so loading or writing `ledger.preferences_pb` threw `Lite gencode … uses sun.misc.Unsafe which is not available`. `./gradlew :desktopApp:run` was unaffected because it uses the full JDK.
 - `DesktopUiTest.deepLinkToAnUnknownPosting_showsNotFound_andGoBackReachesTheList` waits for the not-found message. The message depends on a Room query that the Compose test clock does not track, so the assertion could run while the screen still showed its loading state.
 - `DeepLinkTest.linkWhileRunning_isDeliveredToTheSameActivity` waits for the settings screen instead of asserting at once. `startActivity` only queues the intent, so the assertion could run before `onNewIntent` delivered the link and fail on the emulator.
 
