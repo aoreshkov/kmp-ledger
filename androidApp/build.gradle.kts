@@ -24,6 +24,8 @@ dependencies {
     // compose ui-test-junit4 brings, which cannot construct its event injector
     // on API 37. See the version-catalog comment.
     androidTestImplementation(libs.androidx.test.espresso.core)
+    // The test storage service the Compose failure capture writes to (see defaultConfig).
+    androidTestUtil(libs.androidx.test.services)
 }
 
 android {
@@ -41,6 +43,14 @@ android {
         versionCode = providers.gradleProperty("ledger.version.code").get().toInt()
         versionName = providers.gradleProperty("ledger.version.name").get()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Compose 1.13 test failure capture: when a Compose test fails, save a screenshot and
+        // a dump of the semantics tree next to the failure. They are written to the androidx
+        // test storage service, which the managed-device run pulls into the build outputs
+        // (uploaded by build.yml). Android only: Compose Multiplatform's desktop and iOS
+        // test runners ignore the setting (CMP-10711).
+        testInstrumentationRunnerArguments["androidx.compose.ui.test.failure.isScreenshotCaptureEnabled"] = "true"
+        testInstrumentationRunnerArguments["androidx.compose.ui.test.failure.isUiHierarchyCaptureEnabled"] = "true"
+        testInstrumentationRunnerArguments["useTestStorageService"] = "true"
     }
     packaging {
         resources {

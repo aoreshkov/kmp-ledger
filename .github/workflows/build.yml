@@ -186,7 +186,12 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: instrumented-test-reports
-          path: androidApp/build/outputs/androidTest-results/managedDevice/
+          # The second path holds what a failing Compose test captured: a screenshot and a
+          # view/semantics tree dump per failure (runner arguments in androidApp's
+          # defaultConfig), pulled from the device's test storage. Empty when all tests pass.
+          path: |
+            androidApp/build/outputs/androidTest-results/managedDevice/
+            androidApp/build/intermediates/managed_device_android_test_additional_output/
 
   build-desktop:
     name: Build Desktop (${{ matrix.os }})
