@@ -36,6 +36,14 @@ class LedgerApp
 // packaging step per platform and is not done here.
 @OptIn(ExperimentalComposeUiApi::class)
 fun main(args: Array<String>) {
+    // Compose Multiplatform 1.13: render each frame in step with an interactive resize, so
+    // dragging a window edge no longer shows stretched or blank content. Skiko reads these
+    // before the first window is created; each one applies only on its own OS (Direct3D on
+    // Windows, Metal on macOS). JetBrains plans to make this the default. It requires the
+    // Compose content to fill the whole window, which App() does.
+    System.setProperty("skiko.rendering.windows.direct3DSynchronousLiveResize", "true")
+    System.setProperty("skiko.rendering.macos.metalSynchronousLiveResize", "true")
+
     startKoin<LedgerApp> {
         modules(postingNavigationModule, settingsNavigationModule)
     }
