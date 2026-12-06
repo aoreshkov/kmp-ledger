@@ -31,6 +31,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # :desktopApp:hotMcpServer exposes the same session to MCP clients (see .mcp.json)
 ./gradlew :desktopApp:hotRun
 
+# Package the desktop app as CI and releases do (release build type, output under
+# desktopApp/build/compose/binaries/main-release/). It launches the packaged app once, for a
+# few seconds, to record its AppCDS archive, and fails if that launch throws.
+./gradlew :desktopApp:packageReleaseDistributionForCurrentOS --no-configuration-cache
+
 # iOS: open iosApp/iosApp.xcodeproj in Xcode
 ```
 

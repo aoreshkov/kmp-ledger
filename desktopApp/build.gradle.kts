@@ -1,3 +1,4 @@
+import org.jetbrains.compose.desktop.application.dsl.AotMode
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -57,6 +58,26 @@ java {
 compose.desktop {
     application {
         mainClass = "app.oreshkov.ledger.MainKt"
+
+        // The release build type (`packageReleaseDistributionForCurrentOS`, which CI and the
+        // release workflow use) ships an AppCDS archive of the app's classes, so the JVM maps
+        // them in instead of loading and verifying each one at start (Compose Multiplatform
+        // 1.13, JEP 310). AppCdsPrebuild records the archive in a training run during
+        // packaging. `main()` closes that run itself and turns any uncaught failure into a
+        // failed build. AppCdsAuto, which writes the archive on first launch, is unusable here,
+        // because an MSI installs under Program Files, which the app cannot write to.
+        // AotPrebuild would need a JDK 25 packaging toolchain.
+        // The AOT setting exists only on build types, and the release type turns ProGuard on.
+        // It stays off: shrinking needs keep rules for Koin, Room, DataStore and the
+        // @Serializable nav keys, which is a separate decision.
+        buildTypes.release {
+            proguard {
+                isEnabled.set(false)
+            }
+            aot {
+                mode = AotMode.AppCdsPrebuild
+            }
+        }
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
