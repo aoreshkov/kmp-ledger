@@ -205,21 +205,26 @@ jobs:
       - name: Gradle setup
         uses: ./.github/actions/gradle-setup
 
+      # The release build type records an AppCDS archive in a training run: the build launches
+      # the packaged app, which closes itself, and an uncaught failure in it fails this step.
+      # That makes this the launch check of what users install. Linux runners have no display,
+      # so the run gets a virtual one.
       - name: Package Desktop App
-        run: ./gradlew :desktopApp:packageDistributionForCurrentOS --no-configuration-cache
-        # If packaging requires specific environment setup (like WiX on Windows), 
-        # it will be handled by the gradle task itself.
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then display="xvfb-run --auto-servernum"; else display=""; fi
+          $display ./gradlew :desktopApp:packageReleaseDistributionForCurrentOS --no-configuration-cache
 
       - name: Upload Desktop Artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: desktop-binaries-${{ matrix.os }}
           path: |
-            desktopApp/build/compose/binaries/main/app/*
-            desktopApp/build/compose/binaries/main/msi/*
-            desktopApp/build/compose/binaries/main/dmg/*
-            desktopApp/build/compose/binaries/main/deb/*
-            desktopApp/build/compose/binaries/main/rpm/*
+            desktopApp/build/compose/binaries/main-release/app/*
+            desktopApp/build/compose/binaries/main-release/msi/*
+            desktopApp/build/compose/binaries/main-release/dmg/*
+            desktopApp/build/compose/binaries/main-release/deb/*
+            desktopApp/build/compose/binaries/main-release/rpm/*
   build-ios:
     name: Build iOS
     runs-on: macos-26

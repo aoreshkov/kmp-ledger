@@ -1,9 +1,11 @@
 package app.oreshkov.ledger
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.unit.DpSize
@@ -19,7 +21,10 @@ import app.oreshkov.ledger.core.ui.App
 import app.oreshkov.ledger.feature.posting.impl.di.postingNavigationModule
 import app.oreshkov.ledger.feature.settings.impl.di.settingsNavigationModule
 import org.koin.core.annotation.KoinApplication
+import kotlinx.coroutines.delay
 import org.koin.plugin.module.dsl.startKoin
+import kotlin.system.exitProcess
+import kotlin.time.Duration.Companion.seconds
 
 @KoinApplication(modules = [BootstrapModule::class])
 class LedgerApp
@@ -43,6 +48,18 @@ fun main(args: Array<String>) {
     // Compose content to fill the whole window, which App() does.
     System.setProperty("skiko.rendering.windows.direct3DSynchronousLiveResize", "true")
     System.setProperty("skiko.rendering.macos.metalSynchronousLiveResize", "true")
+
+    if (isAotTrainingRun) {
+        // The training run is the packaged app, on its jlinked runtime, launched by the build:
+        // the one automated launch of what users install. Make any uncaught failure fail the
+        // packaging task (it asserts a zero exit). Without this, a broken runtime image (as when
+        // jdk.unsupported was missing and DataStore could not load) would only be logged.
+        Thread.setDefaultUncaughtExceptionHandler { thread, error ->
+            System.err.println("AOT training run failed on thread ${thread.name}:")
+            error.printStackTrace()
+            exitProcess(1)
+        }
+    }
 
     startKoin<LedgerApp> {
         modules(postingNavigationModule, settingsNavigationModule)
@@ -70,6 +87,24 @@ fun main(args: Array<String>) {
                 deepLink = pendingDeepLink,
                 onDeepLinkConsumed = { pendingDeepLink = null },
             )
+            if (isAotTrainingRun) {
+                LaunchedEffect(Unit) {
+                    withFrameNanos { } // the first frame is on screen
+                    // The startup reads (the postings from Room, the theme from DataStore) are
+                    // asynchronous and signal nothing here, so give them a moment: their classes
+                    // join the archive, and a failure in them reaches the handler above.
+                    delay(AOT_TRAINING_SETTLE)
+                    exitApplication()
+                }
+            }
         }
     }
 }
+
+/**
+ * Set by the Compose Gradle plugin when it launches the packaged app to record the AppCDS
+ * archive (`AotMode.AppCdsPrebuild` in `build.gradle.kts`). The run must close itself.
+ */
+private val isAotTrainingRun = System.getProperty("compose.aot.training-run") == "true"
+
+private val AOT_TRAINING_SETTLE = 3.seconds

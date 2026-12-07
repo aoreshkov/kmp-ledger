@@ -92,19 +92,24 @@ jobs:
       - name: Gradle setup
         uses: ./.github/actions/gradle-setup
 
+      # Same as build.yml: the AppCDS training run launches the packaged app, so Linux needs
+      # a virtual display, and a failure in that launch fails the release.
       - name: Package Desktop App
-        run: ./gradlew :desktopApp:packageDistributionForCurrentOS --no-configuration-cache
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then display="xvfb-run --auto-servernum"; else display=""; fi
+          $display ./gradlew :desktopApp:packageReleaseDistributionForCurrentOS --no-configuration-cache
 
       - name: Upload Desktop Artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: desktop-release-binaries-${{ matrix.os }}
           path: |
-            desktopApp/build/compose/binaries/main/app/*
-            desktopApp/build/compose/binaries/main/msi/*
-            desktopApp/build/compose/binaries/main/dmg/*
-            desktopApp/build/compose/binaries/main/deb/*
-            desktopApp/build/compose/binaries/main/rpm/*
+            desktopApp/build/compose/binaries/main-release/app/*
+            desktopApp/build/compose/binaries/main-release/msi/*
+            desktopApp/build/compose/binaries/main-release/dmg/*
+            desktopApp/build/compose/binaries/main-release/deb/*
+            desktopApp/build/compose/binaries/main-release/rpm/*
 
   create-release:
     name: Create GitHub Release
