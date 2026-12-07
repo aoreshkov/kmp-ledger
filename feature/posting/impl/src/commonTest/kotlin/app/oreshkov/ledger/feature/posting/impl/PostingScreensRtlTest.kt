@@ -1,5 +1,6 @@
 package app.oreshkov.ledger.feature.posting.impl
 
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -95,10 +96,10 @@ class PostingScreensRtlTest : PlatformComposeUiTest() {
     fun edit_rightToLeft_putsBackAtTheRight_andSaveAtTheLeft() = runComposeUiTest {
         setContentIn(LayoutDirection.Rtl) {
             PostingEditContent(
-                uiState = PostingEditUiState.Editing(narrative = "Groceries"),
+                uiState = PostingEditUiState.Editing(),
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState("Groceries"),
                 onSaveClick = {},
                 onRetry = {},
             )

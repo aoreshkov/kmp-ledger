@@ -1,5 +1,6 @@
 package app.oreshkov.ledger.feature.posting.impl
 
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -60,10 +61,10 @@ class PostingScreensAccessibilityTest : PlatformComposeUiTest() {
     fun edit_titleIsAHeading() = runComposeUiTest {
         setContent {
             PostingEditContent(
-                uiState = PostingEditUiState.Editing(narrative = "Groceries"),
+                uiState = PostingEditUiState.Editing(),
                 snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
-                onNarrativeChange = {},
+                narrative = TextFieldState("Groceries"),
                 onSaveClick = {},
                 onRetry = {},
             )

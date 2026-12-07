@@ -18,6 +18,8 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(libs.kermit)
+            // SavedStateHandle, named in the verify() injections for PostingEditViewModel.
+            implementation(libs.androidx.lifecycle.viewmodel.compose)
         }
         jvmTest.dependencies {
             implementation(libs.koin.test)

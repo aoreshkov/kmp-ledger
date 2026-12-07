@@ -28,6 +28,8 @@ kotlin {
             implementation(libs.koin.compose.navigation)
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.androidx.lifecycle.runtime.compose)
+            // SavedStateHandle.saveable: the edit draft's TextFieldState survives process death.
+            implementation(libs.androidx.lifecycle.viewmodel.compose)
             implementation(libs.compose.material.icons.core)
             implementation(libs.compose.material3)
             implementation(libs.compose.material3.adaptive.nav3)

@@ -1,6 +1,7 @@
 package app.oreshkov.ledger.feature.posting.impl.di
 
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.lifecycle.SavedStateHandle
 import androidx.navigation3.runtime.NavKey
 import app.oreshkov.ledger.core.navigation.TopLevelDestination
 import app.oreshkov.ledger.feature.posting.impl.PostingDetailsViewModel
@@ -20,7 +21,9 @@ class KoinModuleTest {
         PostingModule().module().verify(
             injections = injectedParameters(
                 definition<PostingDetailsViewModel>(String::class),
-                definition<PostingEditViewModel>(String::class),
+                // SavedStateHandle comes from the ViewModel's creation extras, which Koin's
+                // ViewModel factory reads, not from the graph.
+                definition<PostingEditViewModel>(String::class, SavedStateHandle::class),
             )
         )
     }

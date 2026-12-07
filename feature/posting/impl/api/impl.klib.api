@@ -47,7 +47,7 @@ sealed interface app.oreshkov.ledger.feature.posting.impl/PostingDetailsUiState 
 
 sealed interface app.oreshkov.ledger.feature.posting.impl/PostingEditUiState { // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState|null[0]
     final class Editing : app.oreshkov.ledger.feature.posting.impl/PostingEditUiState { // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing|null[0]
-        constructor <init>(kotlin/Boolean = ..., kotlin/String = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ...) // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.<init>|<init>(kotlin.Boolean;kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
+        constructor <init>(kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ...) // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.<init>|<init>(kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
 
         final val isEditMode // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.isEditMode|{}isEditMode[0]
             final fun <get-isEditMode>(): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.isEditMode.<get-isEditMode>|<get-isEditMode>(){}[0]
@@ -55,26 +55,21 @@ sealed interface app.oreshkov.ledger.feature.posting.impl/PostingEditUiState { /
             final fun <get-isSaved>(): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.isSaved.<get-isSaved>|<get-isSaved>(){}[0]
         final val isSaving // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.isSaving|{}isSaving[0]
             final fun <get-isSaving>(): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.isSaving.<get-isSaving>|<get-isSaving>(){}[0]
-        final val isValid // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.isValid|{}isValid[0]
-            final fun <get-isValid>(): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.isValid.<get-isValid>|<get-isValid>(){}[0]
-        final val narrative // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.narrative|{}narrative[0]
-            final fun <get-narrative>(): kotlin/String // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.narrative.<get-narrative>|<get-narrative>(){}[0]
-        final val narrativeError // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.narrativeError|{}narrativeError[0]
-            final fun <get-narrativeError>(): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.narrativeError.<get-narrativeError>|<get-narrativeError>(){}[0]
         final val narrativeTouched // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.narrativeTouched|{}narrativeTouched[0]
             final fun <get-narrativeTouched>(): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.narrativeTouched.<get-narrativeTouched>|<get-narrativeTouched>(){}[0]
         final val saveError // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.saveError|{}saveError[0]
             final fun <get-saveError>(): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.saveError.<get-saveError>|<get-saveError>(){}[0]
 
         final fun component1(): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.component1|component1(){}[0]
-        final fun component2(): kotlin/String // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.component2|component2(){}[0]
+        final fun component2(): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.component2|component2(){}[0]
         final fun component3(): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.component3|component3(){}[0]
         final fun component4(): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.component4|component4(){}[0]
         final fun component5(): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.component5|component5(){}[0]
-        final fun component6(): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.component6|component6(){}[0]
-        final fun copy(kotlin/Boolean = ..., kotlin/String = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.copy|copy(kotlin.Boolean;kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
+        final fun copy(kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.copy|copy(kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.hashCode|hashCode(){}[0]
+        final fun isValid(kotlin/CharSequence): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.isValid|isValid(kotlin.CharSequence){}[0]
+        final fun showsNarrativeError(kotlin/CharSequence): kotlin/Boolean // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.showsNarrativeError|showsNarrativeError(kotlin.CharSequence){}[0]
         final fun toString(): kotlin/String // app.oreshkov.ledger.feature.posting.impl/PostingEditUiState.Editing.toString|toString(){}[0]
     }
 
@@ -146,12 +141,13 @@ final class app.oreshkov.ledger.feature.posting.impl/PostingDetailsViewModel : a
 }
 
 final class app.oreshkov.ledger.feature.posting.impl/PostingEditViewModel : androidx.lifecycle/ViewModel { // app.oreshkov.ledger.feature.posting.impl/PostingEditViewModel|null[0]
-    constructor <init>(app.oreshkov.ledger.core.domain/GetPostingUseCase, app.oreshkov.ledger.core.domain/SavePostingUseCase, kotlin/String?) // app.oreshkov.ledger.feature.posting.impl/PostingEditViewModel.<init>|<init>(app.oreshkov.ledger.core.domain.GetPostingUseCase;app.oreshkov.ledger.core.domain.SavePostingUseCase;kotlin.String?){}[0]
+    constructor <init>(app.oreshkov.ledger.core.domain/GetPostingUseCase, app.oreshkov.ledger.core.domain/SavePostingUseCase, kotlin/String?, androidx.lifecycle/SavedStateHandle) // app.oreshkov.ledger.feature.posting.impl/PostingEditViewModel.<init>|<init>(app.oreshkov.ledger.core.domain.GetPostingUseCase;app.oreshkov.ledger.core.domain.SavePostingUseCase;kotlin.String?;androidx.lifecycle.SavedStateHandle){}[0]
 
+    final val narrative // app.oreshkov.ledger.feature.posting.impl/PostingEditViewModel.narrative|{}narrative[0]
+        final fun <get-narrative>(): androidx.compose.foundation.text.input/TextFieldState // app.oreshkov.ledger.feature.posting.impl/PostingEditViewModel.narrative.<get-narrative>|<get-narrative>(){}[0]
     final val uiState // app.oreshkov.ledger.feature.posting.impl/PostingEditViewModel.uiState|{}uiState[0]
         final fun <get-uiState>(): kotlinx.coroutines.flow/StateFlow<app.oreshkov.ledger.feature.posting.impl/PostingEditUiState> // app.oreshkov.ledger.feature.posting.impl/PostingEditViewModel.uiState.<get-uiState>|<get-uiState>(){}[0]
 
-    final fun onNarrativeChange(kotlin/String) // app.oreshkov.ledger.feature.posting.impl/PostingEditViewModel.onNarrativeChange|onNarrativeChange(kotlin.String){}[0]
     final fun onSaveErrorShown() // app.oreshkov.ledger.feature.posting.impl/PostingEditViewModel.onSaveErrorShown|onSaveErrorShown(){}[0]
     final fun retry() // app.oreshkov.ledger.feature.posting.impl/PostingEditViewModel.retry|retry(){}[0]
     final fun savePosting() // app.oreshkov.ledger.feature.posting.impl/PostingEditViewModel.savePosting|savePosting(){}[0]

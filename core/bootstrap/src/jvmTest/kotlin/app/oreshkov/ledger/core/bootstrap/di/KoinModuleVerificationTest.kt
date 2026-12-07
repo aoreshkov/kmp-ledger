@@ -1,5 +1,6 @@
 package app.oreshkov.ledger.core.bootstrap.di
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.navigation3.runtime.NavKey
 import app.oreshkov.ledger.core.navigation.DeepLinkResolver
 import app.oreshkov.ledger.feature.posting.impl.PostingDetailsViewModel
@@ -20,7 +21,8 @@ class KoinModuleVerificationTest {
             extraTypes = listOf(NavKey::class),
             injections = injectedParameters(
                 definition<PostingDetailsViewModel>(String::class),
-                definition<PostingEditViewModel>(String::class),
+                // SavedStateHandle comes from the ViewModel's creation extras, not the graph.
+                definition<PostingEditViewModel>(String::class, SavedStateHandle::class),
                 definition<Logger>(LoggerConfig::class),
                 // Built by BootstrapModule.deepLinkResolver() from the features' matcher lists,
                 // not resolved from the graph.
