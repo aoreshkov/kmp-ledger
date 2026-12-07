@@ -103,6 +103,31 @@ class DesktopUiTest {
         onNodeWithText("Add Posting").assertExists()
     }
 
+    // The test window is wide enough for the two-pane list-detail layout, so the detail pane
+    // sits beside the list from the start.
+    @Test
+    fun widePane_showsThePlaceholder_untilAPostingOpensBesideTheList() = runDesktopComposeUiTest {
+        setContent {
+            KoinIsolatedContext(
+                context = koinApplication<LedgerApp> {
+                    allowOverride(override = true)
+                    modules(postingNavigationModule, inMemoryDatabaseModule, testDataStoreModule)
+                }
+            ) {
+                App()
+            }
+        }
+
+        val placeholder = "Select a posting to view it, or add a new one."
+        onNodeWithText("My Postings").assertExists()
+        onNodeWithText(placeholder).assertExists()
+
+        onNodeWithContentDescription("Add Posting").performClick()
+        onNodeWithText("Add Posting").assertExists()
+        onNodeWithText("My Postings").assertExists()
+        onNodeWithText(placeholder).assertDoesNotExist()
+    }
+
     @Test
     fun inProgressPostingSurvivesTabSwitch() = runDesktopComposeUiTest {
         setContent {

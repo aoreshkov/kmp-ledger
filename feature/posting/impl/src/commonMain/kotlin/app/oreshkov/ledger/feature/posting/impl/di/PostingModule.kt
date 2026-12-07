@@ -12,6 +12,7 @@ import app.oreshkov.ledger.core.navigation.TopLevelDestination
 import app.oreshkov.ledger.feature.posting.api.navigation.PostingDetail
 import app.oreshkov.ledger.feature.posting.api.navigation.PostingEdit
 import app.oreshkov.ledger.feature.posting.api.navigation.PostingList
+import app.oreshkov.ledger.feature.posting.impl.PostingDetailPlaceholder
 import app.oreshkov.ledger.feature.posting.impl.PostingDetailsScreen
 import app.oreshkov.ledger.feature.posting.impl.PostingEditScreen
 import app.oreshkov.ledger.feature.posting.impl.PostingListScreen
@@ -46,7 +47,8 @@ val postingNavigationModule = module {
     }
 
     navigation<PostingList>(
-        metadata = ListDetailSceneStrategy.listPane()
+        // The placeholder fills the detail pane beside the list until a posting opens there.
+        metadata = ListDetailSceneStrategy.listPane(detailPlaceholder = { PostingDetailPlaceholder() })
     ) {
         val navigator = LocalNavigator.current
         // Remembered so the list's collector is not restarted on every recomposition.
