@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Desktop: the window still opens centred in the screen area the taskbar leaves free. `WindowPositionProvider.CenteredOnScreen` was removed from the experimental v2 window API, and `AlignedToScreenAvailableBounds(Alignment.Center)` replaces it.
   - Desktop: the deprecated `compose.desktop.currentOs` dependency is gone. Compose UI now ships the Skia natives for every desktop OS, and packaging strips the ones a distributable does not need. This also takes the unused Material 2 library off the desktop classpath.
   - User-visible effects: tapping a posting row or a theme row plays the Android system click sound, desktop distributables no longer bundle the JRE's fonts, so they are smaller, and Compose resources fix an ANR and a main-thread deadlock when strings load.
+- Desktop: resizing the window by dragging an edge redraws in step with the drag on Windows and macOS, instead of briefly showing stretched or blank content. This uses the synchronous live-resize mode added in Compose Multiplatform 1.13.
 - CI: bumped `actions/dependency-review-action` to v5.0.1.
 
 ### Fixed
