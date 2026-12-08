@@ -8,6 +8,7 @@
     <string name="posting_list_error">Записите не можаха да се заредят.</string>
     <string name="posting_list_add_content_description">Добавяне на запис</string>
     <string name="posting_list_retry">Нов опит</string>
+    <string name="posting_detail_placeholder">Изберете запис, за да го видите, или добавете нов.</string>
 
     <!-- Posting Details -->
     <string name="posting_details_title">Детайли за записа</string>

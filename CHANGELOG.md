@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- On a wide window, the pane beside the posting list now says "Select a posting to view it, or add a new one." until a posting or the add screen opens there. Before, that pane stayed blank and the list looked like it had stopped resizing. Narrow windows still show one pane and are unchanged. The text is translated into Bulgarian.
+
 ### Changed
 - Upgraded Compose Multiplatform to 1.13.0 (from 1.12.2), together with the coordinates the 1.13.0 release declares itself aligned to. Material3, including the Adaptive Navigation Suite, moves to 1.13.0 (from 1.12.0-alpha03): it is now stable and carries the Compose Multiplatform version number. JetBrains `navigation3-ui` moves to 1.2.0 stable (from 1.2.0-rc01, source-identical). Material3 Adaptive moves to 1.4.0-alpha01 (from 1.3.0), the one prerelease in the set, with no behaviour change on the list-detail path this app uses. Compose Hot Reload moves to 1.3.0 (from 1.2.0), which adds error recovery. Jetpack `navigation3-runtime` stays on 1.2.0. Every `org.jetbrains.compose` core artifact resolves to a single 1.13.0.
   - The Android `compileSdk` is now 37.1, which Compose 1.13 requires. `targetSdk` stays 37.

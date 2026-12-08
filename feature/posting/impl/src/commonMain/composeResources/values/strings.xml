@@ -8,6 +8,7 @@
     <string name="posting_list_error">Failed to load postings.</string>
     <string name="posting_list_add_content_description">Add Posting</string>
     <string name="posting_list_retry">Retry</string>
+    <string name="posting_detail_placeholder">Select a posting to view it, or add a new one.</string>
 
     <!-- Posting Details -->
     <string name="posting_details_title">Posting Details</string>
