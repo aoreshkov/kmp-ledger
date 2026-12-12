@@ -40,11 +40,11 @@ androidx-material3 = "1.13.0"
 
 # Third-party
 koin = "4.2.2"
-koin-compiler = "1.2.3"
+koin-compiler = "1.2.4"
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
 kotlinx-binary-compatibility-validator = "0.18.2"
-kermit = "2.2.0"
+kermit = "2.2.1"
 slf4j = "2.0.20"
 slf4j-android = "2.0.20-0"
 logback = "1.6.8"
