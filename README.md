@@ -69,7 +69,7 @@ study in this repo (`.claude/`, `.github/workflows/`) — pre-wired to your proj
 | Koin | 4.2.2 | Dependency injection with annotation processing |
 | Kermit | 2.2.0 | Kotlin Multiplatform logging |
 | Kover | 0.9.11 | Kotlin Multiplatform code coverage |
-| SLF4J / Logback | 2.0.20 / 1.6.8 | Desktop logging implementation |
+| SLF4J / Logback | 2.0.20 / 1.6.10 | Desktop logging implementation |
 | Swift Export | Alpha | Direct Kotlin-to-Swift bridge (No Obj-C) |
 | Kotlinx Coroutines | 1.11.0 | Async and Flow-based data streams |
 | Lifecycle / ViewModel | 2.11.0 | State management and lifecycle-aware components |
@@ -507,7 +507,7 @@ A separate `instrumented-tests` job runs the Android smoke suite on two **Gradle
 
 ### Prerequisites
 
-- Android Studio Quail 2 (2026.1.2) or newer — the first release that supports AGP 9.3 — or IntelliJ IDEA 2026.3 or newer
+- Android Studio Quail 4 (2026.1.4) or newer — the first release that supports AGP 9.4 — or IntelliJ IDEA 2026.3.2 or newer
 - JDK 21+
 
 ### Run on Android

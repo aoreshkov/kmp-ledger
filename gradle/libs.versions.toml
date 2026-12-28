@@ -1,11 +1,11 @@
 [versions]
 # Build tools
 # Pinned to the AGP version the bundled IntelliJ IDEA plugin supports; bumping to
-# the latest stable breaks project import in the IDE. IDEA 2026.3 supports up to
-# AGP 9.3 (it rejects 9.5.1), so this takes the newest 9.3.x patch. Suppressed on
-# this line only, so every other dependency is still checked for currency.
+# the latest stable breaks project import in the IDE. IDEA 2026.3.2 supports up
+# to AGP 9.4, so this takes the newest 9.4.x patch, not 9.5. Suppressed on this
+# line only, so every other dependency is still checked for currency.
 #noinspection AndroidGradlePluginVersion
-android-gradle-plugin = "9.3.3"
+android-gradle-plugin = "9.4.1"
 android-sdk-compile = "37"
 # Compose Multiplatform 1.13 (Jetpack Compose 1.13) requires compileSdk 37.1; the
 # build scripts pass it as release(37) { minorApiLevel = 1 }.
@@ -17,7 +17,7 @@ android-sdk-target = "37"
 # AGP 9.3.3 and Gradle 9.9.2). Suppressed on this line only.
 #noinspection GradleDependency,NewerVersionAvailable
 kotlin = "2.4.21"
-ksp = "2.3.15"
+ksp = "2.3.16"
 kover = "0.9.11"
 # Bundled with Compose Multiplatform 1.13.x; drives :desktopApp:hotRun and the
 # hotMcpServer endpoint. Runs on a JetBrains Runtime the plugin provisions itself.
@@ -47,7 +47,7 @@ kotlinx-binary-compatibility-validator = "0.18.2"
 kermit = "2.2.1"
 slf4j = "2.0.20"
 slf4j-android = "2.0.20-0"
-logback = "1.6.8"
+logback = "1.6.10"
 
 # Test
 androidx-test-ext-junit = "1.3.0"
