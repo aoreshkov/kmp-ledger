@@ -67,7 +67,7 @@ study in this repo (`.claude/`, `.github/workflows/`) — pre-wired to your proj
 | Navigation 3 | 1.2.0 | Type-safe declarative navigation |
 | Material3 Adaptive Navigation Suite | 1.13.0 | Adaptive top-level nav (bottom bar / rail / drawer) |
 | Koin | 4.2.2 | Dependency injection with annotation processing |
-| Kermit | 2.2.0 | Kotlin Multiplatform logging |
+| Kermit | 2.2.1 | Kotlin Multiplatform logging |
 | Kover | 0.9.11 | Kotlin Multiplatform code coverage |
 | SLF4J / Logback | 2.0.20 / 1.6.10 | Desktop logging implementation |
 | Swift Export | Alpha | Direct Kotlin-to-Swift bridge (No Obj-C) |
