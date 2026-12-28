@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-28
+
 ### Added
 - On a wide window, the pane beside the posting list now says "Select a posting to view it, or add a new one." until a posting or the add screen opens there. Before, that pane stayed blank and the list looked like it had stopped resizing. Narrow windows still show one pane and are unchanged. The text is translated into Bulgarian.
 
@@ -20,9 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Desktop: the packaged app starts faster. Distributables now include an AppCDS archive of the app's classes (`AotMode.AppCdsPrebuild`, new in Compose Multiplatform 1.13), so the JVM maps the classes in instead of loading and verifying each one. On a Windows test machine with a warm OS cache, the window appeared in about 0.7 s instead of about 1.0 s. The archive makes the MSI about 19 MB larger (90 MB, up from 71 MB). Packaging uses the release build type, `packageReleaseDistributionForCurrentOS`, with ProGuard left off, and its output moves to `desktopApp/build/compose/binaries/main-release/`.
 - CI and releases: building the archive launches the packaged app, on the trimmed runtime that users install, and any uncaught failure in that launch fails the job on all three desktop OSes. The missing `jdk.unsupported` module (fixed below) would have failed CI this way. Linux runs the launch under `xvfb-run`.
 - CI: a failing Compose test on the Android managed devices now leaves a screenshot of the screen at the moment of failure and a dump of the view and semantics tree, uploaded with the instrumented-test reports. This uses the failure capture added in Compose 1.13, turned on through two instrumentation runner arguments, and the AndroidX test storage service (`androidx.test.services:test-services` 1.6.0, `androidTestUtil`). It has no effect on the desktop and iOS tests, whose Compose Multiplatform runners do not support it yet.
-- Upgraded AGP to 9.4.1 (from 9.3.3), AndroidX Activity to 1.13.1 (from 1.13.0), KSP to 2.3.16 (from 2.3.15) and Logback to 1.6.10 (from 1.6.8).
+- Upgraded AGP to 9.4.1 (from 9.3.3), AndroidX Activity to 1.13.1 (from 1.13.0), KSP to 2.3.16 (from 2.3.14), the Koin compiler plugin to 1.2.4 (from 1.2.3), Kermit to 2.2.1 (from 2.2.0), Logback to 1.6.10 (from 1.6.8) and the Gradle wrapper to 9.9.4 (from 9.9.2).
 - AGP 9.4 needs a newer IDE: Android Studio Quail 4 (2026.1.4) or IntelliJ IDEA 2026.3.2, up from Quail 2 and IDEA 2026.3. IDEA 2026.3.2 imports AGP up to 9.4, so the pin stays below the latest AGP.
-- CI: bumped `actions/dependency-review-action` to v5.0.1.
+- CI: bumped `actions/dependency-review-action` to v5.0.1, `softprops/action-gh-release` to v3.1.0, `ossf/scorecard-action` to v2.6.0, `github/codeql-action` to v4.39.7 and `gradle/actions` to a newer v6 release.
 
 ### Fixed
 - Android: a posting being added or edited keeps its unsaved text when the system kills the app in the background. Before, the restored screen came back empty when adding, and showed the stored text again when editing. The narrative field now uses the state-based `TextFieldState`, which Compose 1.13 recommends over the value-based text field it is deprecating. `PostingEditViewModel` holds that state and saves it through `SavedStateHandle`, and the restored edit screen keeps the draft instead of reloading the posting.
@@ -364,7 +366,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Clean Architecture implementation.
 - Modular feature structure.
 
-[Unreleased]: https://github.com/aoreshkov/kmp-ledger/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/aoreshkov/kmp-ledger/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/aoreshkov/kmp-ledger/compare/v1.11.0...v1.12.0
+[1.11.0]: https://github.com/aoreshkov/kmp-ledger/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/aoreshkov/kmp-ledger/compare/v1.9.1...v1.10.0
 [1.9.1]: https://github.com/aoreshkov/kmp-ledger/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/aoreshkov/kmp-ledger/compare/v1.8.0...v1.9.0
