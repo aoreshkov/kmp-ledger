@@ -633,7 +633,12 @@ Every release carries a `SHA256SUMS` file and the matching attestation bundle,
 
 ```bash
 # 1. Confirm the downloaded binaries match the published checksums
-sha256sum -c SHA256SUMS
+#    (--ignore-missing skips the installers you did not download)
+sha256sum -c --ignore-missing SHA256SUMS
+
+#    Releases up to 1.12.0 list build paths instead of plain filenames, so
+#    strip the paths first:
+sed 's#\./.*/##' SHA256SUMS | sha256sum -c --ignore-missing -
 
 # 2. Verify SLSA build provenance for a binary you downloaded.
 #    The attestation's subjects are the files listed *in* SHA256SUMS, so pass
