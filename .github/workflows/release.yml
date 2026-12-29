@@ -137,6 +137,9 @@ jobs:
           find . -type f \( -name '*.apk' -o -name '*.msi' -o -name '*.dmg' \
             -o -name '*.deb' -o -name '*.rpm' -o -name '*.zip' -o -name '*.tar.gz' \) -print0 \
             | xargs -0 sha256sum > ../SHA256SUMS
+          # Release assets are flat, so list bare filenames: with the artifact
+          # directories left in, `sha256sum -c` finds none of the downloads.
+          sed -i 's#\./.*/##' ../SHA256SUMS
           cat ../SHA256SUMS
 
       - name: Attest build provenance

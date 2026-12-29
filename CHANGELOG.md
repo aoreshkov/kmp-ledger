@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Releases: `SHA256SUMS` lists plain filenames, so `sha256sum -c` works in the download folder. Up to 1.12.0 it listed the build's directory paths, and the check failed for every installer although the checksums were correct. The README shows how to check those releases.
+
 ## [1.12.0] - 2026-12-28
 
 ### Added
