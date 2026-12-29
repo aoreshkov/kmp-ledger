@@ -56,6 +56,11 @@ every platform and needs only `java` on `PATH`.
 - **Architecture rules** (layering, feature api/impl split, Koin annotations vs DSL
   boundaries) are documented in [`CLAUDE.md`](CLAUDE.md) and the
   [README architecture section](README.md#architecture) — new code should follow them.
+- **Code must still compile after renaming.** The KMP Project Wizard renames `posting` and
+  `narrative` to names the user picks, and they can be equal to each other or to a local
+  name. Where a parameter or local variable is in scope, access a `narrative` property
+  through a qualifier (`this.`, `this@Class.`, `viewModel.`). Do not declare `narrative`
+  next to another named parameter in the same lambda: a qualifier cannot separate the two.
 - Keep commits focused, with plain conventional-style messages
   (`fix: …`, `feat: …`, `docs: …`).
 

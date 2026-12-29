@@ -106,7 +106,9 @@ class PostingEditViewModel(
                     if (posting != null) {
                         if (!seeded) {
                             programmaticText = posting.narrative
-                            narrative.setTextAndPlaceCursorAtEnd(posting.narrative)
+                            // Qualified: projects generated from this one may give the field and
+                            // the parameter the same name.
+                            this@PostingEditViewModel.narrative.setTextAndPlaceCursorAtEnd(posting.narrative)
                             seeded = true
                         }
                         PostingEditUiState.Editing(
