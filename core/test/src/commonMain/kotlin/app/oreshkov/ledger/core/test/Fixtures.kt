@@ -16,7 +16,8 @@ fun newPosting(
 
 /** Convenience for the common multi-row list case (PostingList screen/VM). */
 fun postings(vararg narratives: String): List<Posting> =
-    narratives.mapIndexed { index, narrative -> posting(id = (index + 1).toString(), narrative = narrative) }
+    // Not mapIndexed { index, … }: a generated project may name the field "index" too.
+    narratives.indices.map { posting(id = (it + 1).toString(), narrative = narratives[it]) }
 
 /** N sequential postings: id "1".."N", narrative "Posting 1".."Posting N". */
 fun postings(count: Int): List<Posting> =

@@ -322,7 +322,8 @@ private val PostingEditViewModel.isSaved: Boolean
  * the edit.
  */
 private fun PostingEditViewModel.type(text: String) {
-    narrative.setTextAndPlaceCursorAtEnd(text)
+    // Qualified: a generated project may name the field "text", like the parameter.
+    this.narrative.setTextAndPlaceCursorAtEnd(text)
     Snapshot.sendApplyNotifications()
 }
 
